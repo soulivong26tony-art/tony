@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BankADMIN — RAIN FOOD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Lao:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <div class="mobile-header">
+    <div class="brand" style="margin:0;padding:0;font-size:20px;">
+      <span class="bank">Bank</span><span class="admin">ADMIN</span>
+    </div>
+    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="brand">
+          <span class="bank">Bank</span><span class="admin">ADMIN</span>
+        </div>
+        <nav class="nav-list">
+          <button type="button" class="nav-item active" data-tab="orders">📄 <span>ກວດອໍເດີ້ &amp; ສະລິບ</span></button>
+          <button type="button" class="nav-item" data-tab="products">🍜 <span>ຈັດການເມນູ</span></button>
+          <button type="button" class="nav-item" data-tab="history">📜 <span>ປະຫວັດການສັ່ງຊື້</span></button>
+          <a href="index.html" class="nav-item">🏪 <span>ເບິ່ງໜ້າຮ້ານ</span></a>
+        </nav>
+      </div>
+      <button type="button" class="logout-btn" id="logoutBtn">ອອກຈາກລະບົບ</button>
+    </aside>
+
+    <main class="main">
+      <!-- TAB 1: ກວດອໍເດີ້ & ສະລິບ -->
+      <section id="view-orders" class="tab-view">
+        <h1 class="page-title">ກວດອໍເດີ້ &amp; ສະລິບໂອນເງິນ</h1>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">ອໍເດີ້ທັງໝົດ</div>
+            <div class="kpi-value" id="kpiTotalOrders">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">ລໍຖ້າກວດສະລິບ</div>
+            <div class="kpi-value" id="kpiPendingSlips">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">ຍອດຂາຍຢືນຢັນແລ້ວ</div>
+            <div class="kpi-value" id="kpiConfirmedSales">0 ກີບ</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">ສິນຄ້າໜ້າຮ້ານ</div>
+            <div class="kpi-value" id="kpiStoreProducts">0</div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ເລກອໍເດີ້</th>
+                  <th>ລູກຄ້າ</th>
+                  <th>ລາຍການ</th>
+                  <th>ຍອດລວມ</th>
+                  <th>ສະລິບ</th>
+                  <th>ສະຖານະ</th>
+                  <th>ຈັດການ</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ຈັດການເມນູ -->
+      <section id="view-products" class="tab-view hidden">
+        <div class="header-row">
+          <h1 class="page-title">ຈັດການເມນູອາຫານ (RAIN FOOD)</h1>
+          <button type="button" class="btn-primary" id="openAddProductBtn">+ ເພີ່ມເມນູໃໝ່</button>
+        </div>
+        <div class="panel-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ເມນູອາຫານ</th>
+                  <th>ປະເພດ</th>
+                  <th>ລາຄາ</th>
+                  <th>ຈັດການ</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ປະຫວັດການສັ່ງຊື້ -->
+      <section id="view-history" class="tab-view hidden">
+        <h1 class="page-title">ປະຫວັດການສັ່ງຊື້</h1>
+        <div class="panel-card filter-bar">
+          <div class="filter-chips" id="historyFilterChips">
+            <button type="button" class="chip active" data-filter="all">ທັງໝົດ</button>
+            <button type="button" class="chip" data-filter="pending">ລໍຖ້າກວດສອບ</button>
+            <button type="button" class="chip" data-filter="confirmed">ຢືນຢັນແລ້ວ</button>
+            <button type="button" class="chip" data-filter="rejected">ປະຕິເສດແລ້ວ</button>
+          </div>
+          <input type="text" id="historySearch" class="search-input" placeholder="ຄົ້ນຫາເລກອໍເດີ້, ຊື່ ຫຼື ເບີໂທ...">
+        </div>
+        <div class="panel-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ເລກອໍເດີ້</th>
+                  <th>ລູກຄ້າ</th>
+                  <th>ລາຍການ</th>
+                  <th>ວັນທີ / ເວລາ</th>
+                  <th>ຍອດລວມ</th>
+                  <th>ສະຖານະ</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Slip Modal -->
+  <div class="modal" id="slipModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="slipModalTitle">ສະລິບໂອນເງິນ</h3>
+        <button type="button" class="close-btn" id="closeSlipModal">✕</button>
+      </div>
+      <div class="modal-body" id="slipModalBody"></div>
+      <div class="modal-foot" id="slipModalFoot">
+        <button type="button" class="btn-reject" id="slipRejectBtn">ປະຕິເສດ</button>
+        <button type="button" class="btn-confirm" id="slipConfirmBtn">ຢືນຢັນ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Menu Modal -->
+  <div class="modal" id="productModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="productModalTitle">ເພີ່ມເມນູໃໝ່</h3>
+        <button type="button" class="close-btn" id="closeProductModal">✕</button>
+      </div>
+      <form id="productForm">
+        <div class="modal-body">
+          <input type="hidden" id="editProdIndex" value="-1">
+          <div class="form-group">
+            <label for="prodName">ຊື່ເມນູອາຫານ</label>
+            <input type="text" id="prodName" required placeholder="ຕົວຢ່າງ: ຕຳໝາກຫຸ່ງລາວ">
+          </div>
+          <div class="form-group">
+            <label for="prodType">ປະເພດ</label>
+            <select id="prodType">
+              <option value="lao">ອາຫານລາວ</option>
+              <option value="thai">ອາຫານໄທ</option>
+              <option value="chinese">ອາຫານຈີນ</option>
+              <option value="drink">ນ້ຳຕ່າງໆ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="prodPrice">ລາຄາ (ກີບ)</label>
+            <input type="number" id="prodPrice" required min="1000" step="1000" placeholder="35000">
+          </div>
+          <div class="form-group">
+            <label for="prodImg">ລິ້ງຮູບອາຫານ (URL)</label>
+            <input type="text" id="prodImg" required placeholder="https://...">
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-soft" id="cancelProductBtn">ຍົກເລີກ</button>
+          <button type="submit" class="btn-primary">ບັນທຶກ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Login Overlay -->
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-card">
+      <div class="brand">
+        <span class="bank">Bank</span><span class="admin">ADMIN</span>
+      </div>
+      <p>ອອກຈາກລະບົບສຳເລັດແລ້ວ — ກົດເພື່ອເຂົ້າໃໝ່</p>
+      <button type="button" class="btn-primary" style="width:100%;" id="reloginBtn">ເຂົ້າສູ່ລະບົບ Admin</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

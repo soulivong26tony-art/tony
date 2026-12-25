@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAIN FOOD - ຮ້ານອາຫານຕາມສັ່ງ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav">
+      <a href="#home" class="logo">RAIN<span>FOOD</span></a>
+      <ul class="menu">
+        <li><a href="#home">ໜ້າຫຼັກ</a></li>
+        <li><a href="#products">ເມນູອາຫານ</a></li>
+        <li><a href="#about">ບໍລິການເຮົາ</a></li>
+        <li><a href="#contact">ຕິດຕໍ່</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="admin.html" class="admin-link">🔒 BankADMIN</a>
+        <button class="cart" type="button">🛒 <span id="cart-num">0</span></button>
+        <button class="burger" type="button">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-box">
+      <div>
+        <small class="tag">ສົດໃໝ່ທຸກຈານ</small>
+        <h1>ແຊບຖືກປາກ <br><span>ສັ່ງໄດ້ຕາມໃຈ</span></h1>
+        <p>ຮ້ານອາຫານຕາມສັ່ງ ລວມເມນູອາຫານລາວ ອາຫານໄທ ອາຫານຈີນ ແລະ ເຄື່ອງດື່ມຫຼາກຫຼາຍ</p>
+        <a href="#products" class="btn">ເບິ່ງເມນູອາຫານ</a>
+        <a href="#contact" class="btn btn-line">ສັ່ງອາຫານ</a>
+      </div>
+      <img class="hero-pic" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&h=600&fit=crop" alt="ອາຫານຕາມສັ່ງ">
+    </div>
+  </section>
+
+  <section class="products" id="products">
+    <div class="container">
+      <div class="title-row">
+        <h2>ເມນູອາຫານແນະນຳ</h2>
+        <div>
+          <button class="arrow" id="prev" type="button">‹</button>
+          <button class="arrow" id="next" type="button">›</button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="active" data-type="all" type="button">ທັງໝົດ</button>
+        <button data-type="lao" type="button">ອາຫານລາວ</button>
+        <button data-type="thai" type="button">ອາຫານໄທ</button>
+        <button data-type="chinese" type="button">ອາຫານຈີນ</button>
+        <button data-type="drink" type="button">ນ້ຳຕ່າງໆ</button>
+      </div>
+
+      <div class="slider" id="slider"></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about-list">
+      <div class="box">🛵<h3>ສົ່ງໄວທັນໃຈ</h3><p>ສົ່ງຮ້ອນໆ ຮອດໜ້າບ້ານ</p></div>
+      <div class="box">🥗<h3>ວັດຖຸດິບສົດ</h3><p>ປຸງໃໝ່ຈານຕໍ່ຈານ</p></div>
+      <div class="box">🌶️<h3>ລົດຊາດເຂັ້ມຂຸ້ນ</h3><p>ສັ່ງເຜັດໜ້ອຍ-ຫຼາຍໄດ້</p></div>
+      <div class="box">💳<h3>ຈ່າຍສະດວກ</h3><p>BCEL One / ເງິນສົດ</p></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2>ຊ່ອງທາງການຕິດຕໍ່</h2>
+      <p>ຫິວແລ້ວທັກສັ່ງໄດ້ເລີຍ ພ້ອມສົ່ງ</p>
+
+      <!-- ປ່ຽນເບີໂທ ກັບ ລິ້ງ ເປັນຂອງຮ້ານ -->
+      <div class="contact-list">
+        <a href="https://facebook.com/" target="_blank" class="fb">Facebook</a>
+        <a href="https://wa.me/8562000000000" target="_blank" class="wa">WhatsApp</a>
+        <a href="https://www.tiktok.com/" target="_blank" class="tt">TikTok</a>
+        <a href="tel:02000000000" class="call">ໂທ 020 0000 0000</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 RAIN FOOD</footer>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="cart-box" id="cart-box">
+    <div class="cart-head">
+      <h3>ລາຍການອາຫານ</h3>
+      <button id="close-cart" type="button">✕</button>
+    </div>
+    <div id="cart-items"></div>
+    <div class="cart-foot">
+      <p>ລວມ: <b id="total">0 ກີບ</b></p>
+      <button id="open-checkout" class="btn-checkout" type="button">ສັ່ງອາຫານ &amp; ແນບສະລິບໂອນເງິນ</button>
+      <button id="order" type="button">ສັ່ງອາຫານທາງ WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- ກ່ອງແນບສະລິບສັ່ງອາຫານ (ເຊື່ອມຕໍ່ຫາ admin.html) -->
+  <div class="checkout-modal" id="checkout-modal">
+    <div class="checkout-card">
+      <div class="checkout-head">
+        <h3>ແຈ້ງໂອນເງິນ &amp; ແນບສະລິບ</h3>
+        <button id="close-checkout" type="button">✕</button>
+      </div>
+      <form id="checkout-form" class="checkout-body">
+        <div class="checkout-summary">
+          <div>ຍອດລວມທີ່ຕ້ອງໂອນ: <b id="checkout-total">0 ກີບ</b></div>
+          <div style="margin-top:4px;font-size:12px;color:#475569;">ບັນຊີຮ້ານ: BCEL One — RAIN FOOD</div>
+        </div>
+        <div class="form-group">
+          <label for="cust-name">ຊື່ລູກຄ້າ</label>
+          <input type="text" id="cust-name" required placeholder="ຕົວຢ່າງ: ສົມຊາຍ">
+        </div>
+        <div class="form-group">
+          <label for="cust-phone">ເບີໂທຕິດຕໍ່</label>
+          <input type="tel" id="cust-phone" required placeholder="020 xxxx xxxx">
+        </div>
+        <div class="form-group">
+          <label for="cust-slip">ແນບຮູບສະລິບໂອນເງິນ (ຖ້າມີ)</label>
+          <input type="file" id="cust-slip" accept="image/*">
+          <img id="slip-preview" class="slip-preview" alt="ຕົວຢ່າງສະລິບ">
+        </div>
+        <button type="submit" class="btn-submit-order">ຢືນຢັນສົ່ງອໍເດີ້ໃຫ້ Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ກ່ອງສະແດງຮູບໃຫຍ່ (Lightbox) -->
+  <div class="img-modal" id="img-modal" onclick="closeImg()">
+    <span class="close-img">✕</span>
+    <img id="modal-pic" src="" alt="ຮູບອາຫານ">
+    <p id="modal-title"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
